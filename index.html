@@ -50,6 +50,48 @@
 </button>
   </main>
 
+  <!-- Kontagailu minimalista: datuak GoatCounter-etik, itxura FisikaSik kontrolatzen du -->
+  <footer class="visit-footer" aria-label="Webgunearen bisitak">
+    <svg class="visit-eye" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+    <span id="visit-count-number">—</span><span>bisita</span>
+  </footer>
+  <style>
+    .visit-footer {
+      display:flex; align-items:center; justify-content:center; gap:.38rem;
+      padding:1.25rem 1rem 1.75rem; background:transparent;
+      color:#64748b; font:400 .78rem/1.4 system-ui,sans-serif;
+    }
+    .visit-eye { flex:none; opacity:.8; }
+    #visit-count-number { font-weight:600; font-variant-numeric:tabular-nums; }
+  </style>
+  <script>
+    // Registra visitas a esta página en GoatCounter.
+    const gcScript = document.createElement('script');
+    gcScript.src = 'https://gc.zgo.at/count.js';
+    gcScript.dataset.goatcounter = 'https://fisikasi.goatcounter.com/count';
+    gcScript.async = true;
+    document.body.appendChild(gcScript);
+
+    // El contador es texto normal, sin iframe ni recuadro incrustado.
+    fetch('https://fisikasi.goatcounter.com/counter/TOTAL.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Kontagailua ez dago erabilgarri');
+        return response.json();
+      })
+      .then(data => {
+        if (typeof data.count !== 'string' && typeof data.count !== 'number')
+          throw new Error('Kontagailuaren datu okerrak');
+        document.getElementById('visit-count-number').textContent = data.count;
+      })
+      .catch(() => {
+        // Ez erakutsi 0 asmaturik; kontagailua ezin bada irakurri, ezkutatu.
+        document.querySelector('.visit-footer').hidden = true;
+      });
+  </script>
+
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", async () => {
