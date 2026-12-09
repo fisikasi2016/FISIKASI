@@ -6169,7 +6169,7 @@ const videoData = {
         },
         {
           title: "Hauspeatze oreka 2 (Disolbagarritasuna)",
-          url: "https://youtu.be/e1fXBQ3kcB4Y",
+          url: "https://youtu.be/e1fXBQ3kcB4",
           description: "Disolbagarritasunaren azalpena.",
           duration: "2:33",
           type: "teoria"
