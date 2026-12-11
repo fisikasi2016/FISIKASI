@@ -6079,8 +6079,88 @@ const videoData = {
           type: ["teoria", "ariketa"]
         }
       ],
-
-      "3. ERREDOX ERREAKZIOAK": [
+      "3. OREKA KIMIKOA": [
+        {
+          title: "Selektibitatea (2015 ekaina) Oreka kimikoa",
+          url: "https://youtu.be/OCHxGZ3Ka5Q",
+          description: "Erredox erreakzioak zer diren.",
+          duration: "6:00",
+          type: "ariketa"
+        },
+        {
+          title: "Selektibitatea (2018 uztaila) Oreka kimikoa",
+          url: "https://youtu.be/0j0gPO_k9ho",
+          description: "Oxidazio zenbakiaren azalpena.",
+          duration: "10:13",
+          type: "ariketa"
+        }
+      ],
+      "4. HAUSPEATZE OREKA": [
+        {
+          title: "Hauspeatze oreka 1 (Sarrera)",
+          url: "https://youtu.be/AV1uCBjpBoA",
+          description: "Hauspeatze oreka zer den azaldu.",
+          duration: "3:38",
+          type: "teoria"
+        },
+        {
+          title: "Hauspeatze oreka 2 (Disolbagarritasuna)",
+          url: "https://youtu.be/e1fXBQ3kcB4",
+          description: "Disolbagarritasunaren azalpena.",
+          duration: "2:33",
+          type: "teoria"
+        },
+        {
+          title: "Hauspeatze oreka 3 (Disolbagarritasun biderkadura. Kps)",
+          url: "https://youtu.be/11n5QO2VkRM",
+          description: "hauspeatze oreka azatertzeko konstantea.",
+          duration: "4:33",
+          type: "teoria"
+        },
+        {
+          title: "Hauspeatze oreka 4 (Orekatik kanpo. Q)",
+          url: "https://youtu.be/oXeCuiMn7Tc",
+          description: "Biderkadura ionikoa eta bere erabilera orekatik kanpo.",
+          duration: "4:06",
+          type: "teoria"
+        },
+        {
+          title: "Hauspeatze oreka 5 (Ioi komunaren efektua)",
+          url: "https://youtu.be/dwuPI_ssm_g",
+          description: "gatz baten disolbagarritasuna nola aldatu daitekeen ikusiko dugu..",
+          duration: "9:31",
+          type: ["teoria", "ariketa"]
+        },
+        {
+          title: "Hauspeatze oreka 6 (Hauspeatuko da?)",
+          url: "https://youtu.be/dlcYOtAf8hk",
+          description: "Bi disoluzio batzerakoan hauspeakina sortuko den ala ez aztertzeko jarraitu beharreko pausoak ikusiko ditugu.",
+          duration: "7:08",
+          type: ["teoria", "ariketa"]
+        },
+        {
+          title: "Hauspeatze oreka 7 (Zatikako hauspeaketa)",
+          url: "https://youtu.be/jIRnKrYxOXE",
+          description: "Disolbagaitza den bi gatzen hauspeaketa dagonean aztertu beharreko pausoak.",
+          duration: "8:22",
+          type: ["teoria", "ariketa"]
+        },
+        {
+          title: "Selektibitatea (2026 ekaina) Hauspeatze oreka",
+          url: "https://youtu.be/Z800ejl_Thg",
+          description: "",
+          duration: "13:32",
+          type: "ariketa"
+        },
+        {
+          title: "Selektibitatea (2026 uztaila) Hauspeatze oreka",
+          url: "https://youtu.be/3YSJBAWA-Kk",
+          description: "",
+          duration: "11:06",
+          type: "ariketa"
+        }
+      ],
+      "5. ERREDOX ERREAKZIOAK": [
         {
           title: "Erredox erreakzioak 1 (Zer dira?)",
           url: "https://youtu.be/tuMzQ8XoQr8",
@@ -6158,72 +6238,8 @@ const videoData = {
           duration: "7:05",
           type: "ariketa"
         }
-      ],
-      "4. HAUSPEATZE OREKA": [
-        {
-          title: "Hauspeatze oreka 1 (Sarrera)",
-          url: "https://youtu.be/AV1uCBjpBoA",
-          description: "Hauspeatze oreka zer den azaldu.",
-          duration: "3:38",
-          type: "teoria"
-        },
-        {
-          title: "Hauspeatze oreka 2 (Disolbagarritasuna)",
-          url: "https://youtu.be/e1fXBQ3kcB4",
-          description: "Disolbagarritasunaren azalpena.",
-          duration: "2:33",
-          type: "teoria"
-        },
-        {
-          title: "Hauspeatze oreka 3 (Disolbagarritasun biderkadura. Kps)",
-          url: "https://youtu.be/11n5QO2VkRM",
-          description: "hauspeatze oreka azatertzeko konstantea.",
-          duration: "4:33",
-          type: "teoria"
-        },
-        {
-          title: "Hauspeatze oreka 4 (Orekatik kanpo. Q)",
-          url: "https://youtu.be/oXeCuiMn7Tc",
-          description: "Biderkadura ionikoa eta bere erabilera orekatik kanpo.",
-          duration: "4:06",
-          type: "teoria"
-        },
-        {
-          title: "Hauspeatze oreka 5 (Ioi komunaren efektua)",
-          url: "https://youtu.be/dwuPI_ssm_g",
-          description: "gatz baten disolbagarritasuna nola aldatu daitekeen ikusiko dugu..",
-          duration: "9:31",
-          type: ["teoria", "ariketa"]
-        },
-        {
-          title: "Hauspeatze oreka 6 (Hauspeatuko da?)",
-          url: "https://youtu.be/dlcYOtAf8hk",
-          description: "Bi disoluzio batzerakoan hauspeakina sortuko den ala ez aztertzeko jarraitu beharreko pausoak ikusiko ditugu.",
-          duration: "7:08",
-          type: ["teoria", "ariketa"]
-        },
-        {
-          title: "Hauspeatze oreka 7 (Zatikako hauspeaketa)",
-          url: "https://youtu.be/jIRnKrYxOXE",
-          description: "Disolbagaitza den bi gatzen hauspeaketa dagonean aztertu beharreko pausoak.",
-          duration: "8:22",
-          type: ["teoria", "ariketa"]
-        },
-        {
-          title: "Selektibitatea (2026 ekaina) Hauspeatze oreka",
-          url: "https://youtu.be/Z800ejl_Thg",
-          description: "",
-          duration: "13:32",
-          type: "ariketa"
-        },
-        {
-          title: "Selektibitatea (2026 uztaila) Hauspeatze oreka",
-          url: "https://youtu.be/3YSJBAWA-Kk",
-          description: "",
-          duration: "11:06",
-          type: "ariketa"
-        }
       ]
+      
     },
 
     Matematika: {
