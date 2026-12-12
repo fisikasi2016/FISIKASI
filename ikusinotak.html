@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IkusNotak · Ikasleen noten bistaratzailea</title>
+<style>
+:root{color-scheme:dark;--bg:#091321;--panel:#14243a;--card:#192b41;--line:#33485f;--text:#f5f8ff;--muted:#9fb3ca;--teal:#82e6dd;--blue:#8ad1ff;--pink:#ffa9b7;--green:#baf4c6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:radial-gradient(circle at 0 0,#173149,transparent 45%),radial-gradient(circle at 100% 90%,#15333d,transparent 42%),var(--bg)}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.35}button:focus-visible,select:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.app{min-height:100dvh;display:flex;flex-direction:column}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px clamp(18px,4vw,60px);border-bottom:1px solid #ffffff18}.brand{display:flex;gap:13px;align-items:center}.mark{background:#b9f4e7;color:#0c2732;border-radius:13px;padding:10px;font-weight:950;letter-spacing:-.06em}.eyebrow{font-weight:850;font-size:.71rem;text-transform:uppercase;letter-spacing:.18em;color:var(--teal)}.brand-title{font-size:1.08rem;font-weight:780;margin-top:3px}.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pill{font-size:.79rem;color:#b5c8de;border:1px solid #4b6077;border-radius:30px;padding:7px 11px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#23374d;border:1px solid #4e6680;color:#fff;border-radius:11px;padding:10px 14px;font-weight:750}.btn:hover:not(:disabled){background:#304a65}.btn.accent{color:#10313b;background:#bbf4ec;border-color:#bbf4ec}.btn.accent:hover:not(:disabled){background:#93dfd5}.btn.quiet{background:transparent}.landing{width:min(900px,calc(100% - 32px));margin:auto;padding:clamp(40px,7vh,75px) 0;text-align:center}.landing h1{font-size:clamp(2.6rem,6.5vw,5rem);letter-spacing:-.065em;line-height:1.05;margin:14px 0 16px}.landing p{font-size:1.08rem;color:#b8c9dc;line-height:1.6;margin:0 auto 30px;max-width:620px}.drop{display:flex;flex-direction:column;align-items:center;gap:12px;border:2px dashed #5c839b;border-radius:25px;background:linear-gradient(145deg,#1b3348dd,#142639dd);padding:clamp(25px,5vw,52px);transition:background .2s,border-color .2s;cursor:pointer}.drop:hover,.drop.drag{border-color:#b4f8e8;background:#254b5b}.upload-symbol{font-size:2rem;background:#31546b;width:68px;height:68px;border-radius:19px;display:grid;place-items:center}.drop strong{font-size:1.17rem}.drop small,.micro{color:#a0bbcc;font-size:.84rem}.details{margin:25px auto 0;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:#a4bbce;font-size:.86rem}.error{margin-top:19px;padding:14px;border-radius:12px;background:#4a2637;border:1px solid #a95a71;color:#ffdfdf;text-align:left}.hidden{display:none!important}.viewer{width:min(1220px,94vw);margin:auto;flex:1;display:flex;flex-direction:column;padding:clamp(18px,3.4vh,38px) 0;gap:16px}.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.control-left,.control-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.control-set{display:flex;align-items:center;gap:8px;color:#b6c8dc;font-size:.8rem}.control-set select{background:#162b40;border:1px solid #4b6580;color:#edf8ff;padding:8px;border-radius:9px;max-width:210px}.count{font-weight:850;font-variant-numeric:tabular-nums;color:#bdece5}.progress{background:#ffffff18;height:4px;border-radius:5px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#68baf1,#aaf5d6);width:0%;transition:width .16s}.slide{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(23px,4vh,38px);padding:22px 0}.overline{color:var(--teal);font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;font-weight:850}.student-name{font-weight:900;letter-spacing:-.065em;font-size:clamp(3rem,7vw,6rem);line-height:1.06;margin:10px 0 0;overflow-wrap:anywhere}.small-note{color:#9fb7cd;font-size:.86rem;margin-top:10px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grade{display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:linear-gradient(155deg,#1b3049,#14263b);border:1px solid #3e536e;border-radius:19px;padding:20px 22px;min-height:142px;min-width:0}.grade:nth-child(4n+2){background:linear-gradient(155deg,#1b3547,#162938);border-color:#3c6472}.grade:nth-child(4n+3){background:linear-gradient(155deg,#2b2f49,#1d293c);border-color:#565275}.grade:nth-child(4n+4){background:linear-gradient(155deg,#23364b,#18283b)}.grade-label{font-size:clamp(.91rem,1.7vw,1.1rem);font-weight:740;color:#c6d9ec;line-height:1.38;overflow-wrap:anywhere;white-space:pre-line}.grade-value{font-weight:880;font-size:clamp(2.35rem,4.6vw,3.6rem);font-variant-numeric:tabular-nums;line-height:1;overflow-wrap:anywhere}.grade.empty .grade-value{color:#8296a8}.highlight{background:linear-gradient(125deg,#1c493f,#163832);border:1px solid #78bb9d;border-radius:24px;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.highlight .h-label{font-size:clamp(.87rem,1.8vw,1.05rem);letter-spacing:.06em;text-transform:uppercase;color:#bcf4d3;font-weight:850;overflow-wrap:anywhere}.highlight .h-value{font-size:clamp(3.5rem,7vw,5.5rem);font-weight:950;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.highlight.empty{background:linear-gradient(125deg,#213b48,#1a313d);border-color:#577f91}.highlight.empty .h-value{color:#9cb4c0}.footer{padding:15px clamp(18px,4vw,60px);border-top:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.foot-hint{font-size:.83rem;color:#98aec5}.foot-buttons{display:flex;gap:9px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#07111ff5;z-index:10;padding:clamp(20px,5vw,55px);overflow:auto}.modal-content{max-width:1030px;margin:auto}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.modal h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0}.search{width:100%;border-radius:12px;border:1px solid #52718a;background:#10253b;color:white;padding:14px 16px;margin-bottom:17px}.student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.student-grid button{background:#192e45;border:1px solid #3f5b76;color:#eefaff;text-align:left;border-radius:13px;padding:15px;font-weight:760;overflow-wrap:anywhere}.student-grid button:hover,.student-grid button.current{background:#27506a;border-color:#a1e9ee}.student-grid small{display:block;color:#a8c3d6;margin-top:8px;font-weight:500}.empty-list{color:#a5bfd1}.badge{color:#baf2e7;font-size:.8rem}.busy{opacity:.65;pointer-events:none}@media(max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.slide{justify-content:flex-start}.foot-hint{display:none}}@media(max-width:520px){.cards{grid-template-columns:1fr 1fr;gap:9px}.grade{padding:16px;min-height:116px;gap:12px;border-radius:14px}.grade-value{font-size:2.2rem}.highlight{padding:17px 19px}.student-name{font-size:2.75rem}.topbar{padding:13px 16px}.pill{display:none}.footer{padding:11px 16px}.btn{padding:9px 11px}.control-left,.control-right{width:100%}.controls{gap:10px}.control-set select{max-width:145px}}@media print{body{background:white;color:black}.topbar,.controls,.progress,.footer,.modal,.landing{display:none!important}.viewer{display:block;width:100%}.slide{min-height:95vh;page-break-after:always}.grade,.highlight{background:white!important;color:black;border:1px solid #999;break-inside:avoid}.grade-label,.grade-value,.highlight .h-label,.highlight .h-value,.overline{color:black!important}}
+.grade,.highlight{position:relative}.remove-x{position:absolute;right:11px;top:10px;display:grid;place-items:center;border:1px solid #69839b66;background:#122338a8;color:#c5d6e6;border-radius:9px;width:29px;height:29px;font-size:18px;line-height:1;z-index:1}.remove-x:hover{background:#733e4b;border-color:#f0a9b3;color:white}.grade-label{padding-right:26px}.highlight .h-label{padding-right:30px}.remove-dialog{max-width:570px;margin:10vh auto;background:#15293e;border:1px solid #5a7891;border-radius:22px;padding:25px}.remove-dialog p{color:#c4d3e2;line-height:1.5}.remove-actions{display:flex;flex-direction:column;gap:10px;margin:20px 0}.remove-actions .btn{justify-content:flex-start;padding:15px}.btn.danger{background:#653241;border-color:#a9586b}.btn.danger:hover{background:#844458}.remove-dialog .micro{font-size:.8rem}.grade-value{overflow-wrap:normal;word-break:normal}.highlight .h-value{overflow-wrap:normal;word-break:normal}@media(max-width:560px){.grade-value{font-size:clamp(1.7rem,7vw,2.3rem)}.remove-x{width:25px;height:25px;right:6px;top:6px}}
+
+/* Diseinu moldakorra: diapositiba osoa pantailan, korritzerik gabe. */
+html:has(.viewer:not(.hidden)),body:has(.viewer:not(.hidden)){height:100%;overflow:hidden}
+.app:has(.viewer:not(.hidden)){height:100dvh;min-height:0;overflow:hidden}
+.app:has(.viewer:not(.hidden)) .topbar{flex-shrink:0;padding-block:9px}
+.app:has(.viewer:not(.hidden)) .footer{flex-shrink:0;padding-block:8px}
+.viewer{margin:0 auto;min-height:0;max-height:100%;padding:clamp(7px,1.6vh,17px) 0;gap:clamp(5px,1vh,10px);overflow:hidden}
+.controls{flex-shrink:0;gap:6px}.controls .btn{padding:7px 10px;font-size:.78rem}
+.control-set select{padding:6px}.progress{flex-shrink:0}
+.slide{min-height:0;overflow:hidden;justify-content:stretch;gap:clamp(6px,1.25vh,14px);padding:0;flex:1}
+.slide-heading{flex:0 0 auto;min-height:0}.slide-heading .student-name{font-size:clamp(1.85rem,4.1vh,3.6rem);margin:4px 0 0;line-height:1.05}
+.slide-heading .overline{font-size:clamp(.6rem,1.25vh,.72rem)}
+.slide-heading .small-note{margin-top:3px;font-size:clamp(.6rem,1.25vh,.76rem)}
+.cards{min-height:0;flex:1 1 auto;display:grid;grid-template-columns:repeat(var(--grid-cols,3),minmax(0,1fr));grid-template-rows:repeat(var(--grid-rows,1),minmax(0,1fr));gap:clamp(5px,1vh,11px);overflow:hidden}
+.grade{min-width:0;min-height:0;overflow:hidden;border-radius:clamp(9px,1.7vh,15px);padding:clamp(8px,1.5vh,15px);gap:3px}
+.grade-label{font-size:clamp(.65rem,1.6vh,.93rem);line-height:1.18;max-height:3.55em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;padding-right:20px}
+.grade-value{font-size:clamp(1.35rem,3.5vh,2.85rem);line-height:1.02}
+.highlight{flex:0 0 auto;min-height:0;border-radius:clamp(10px,1.7vh,18px);padding:clamp(9px,1.7vh,17px) clamp(14px,2vw,25px);gap:10px}
+.highlight .h-label{font-size:clamp(.7rem,1.5vh,.92rem);line-height:1.15}
+.highlight .h-value{font-size:clamp(2rem,5.2vh,3.6rem);line-height:1}
+.remove-x{width:clamp(22px,3vh,28px);height:clamp(22px,3vh,28px);top:5px;right:5px;font-size:16px}
+.slide.dense .grade{padding:clamp(6px,1.15vh,11px)}
+.slide.dense .grade-label{font-size:clamp(.59rem,1.35vh,.8rem);line-height:1.12;max-height:3.38em}
+.slide.dense .grade-value{font-size:clamp(1.15rem,2.9vh,2.15rem)}
+.slide.dense .highlight{padding-block:clamp(7px,1.2vh,12px)}
+.slide.dense .highlight .h-value{font-size:clamp(1.75rem,4.4vh,3rem)}
+.slide.dense .student-name{font-size:clamp(1.65rem,3.5vh,3rem)}
+.slide.ultra-dense{gap:4px}
+.slide.ultra-dense .grade{padding:5px 7px;gap:1px}
+.slide.ultra-dense .grade-label{font-size:clamp(.55rem,1.12vh,.72rem);-webkit-line-clamp:2;max-height:2.3em;padding-right:17px}
+.slide.ultra-dense .grade-value{font-size:clamp(1rem,2.4vh,1.7rem)}
+.slide.ultra-dense .highlight{padding:5px 12px}
+.slide.ultra-dense .highlight .h-value{font-size:clamp(1.5rem,3.5vh,2.3rem)}
+.slide.ultra-dense .student-name{font-size:clamp(1.4rem,2.8vh,2.2rem)}
+.slide.ultra-dense .small-note{display:none}
+.slide.ultra-dense .remove-x{width:19px;height:19px;font-size:14px;top:3px;right:3px}
+@media(max-width:820px){.slide{justify-content:stretch}.cards{grid-template-columns:repeat(var(--grid-cols,2),minmax(0,1fr))}.grade{min-height:0}.topbar .brand-title{font-size:.93rem}}
+@media(max-width:520px){.controls{flex-wrap:nowrap}.control-left,.control-right{width:auto}.control-set{font-size:.68rem}.control-set select{max-width:110px}.controls .btn{font-size:.68rem;padding:6px}.count{font-size:.72rem}.viewer{width:97vw}.topbar .mark{padding:6px}.topbar .eyebrow{display:none}.topbar .brand-title{font-size:.85rem}.footer .btn{padding:6px 9px;font-size:.72rem}.grade-value{font-size:clamp(1.05rem,2.6vh,1.65rem)}.highlight{padding:8px 12px}}
+@media(max-height:600px){.app:has(.viewer:not(.hidden)) .topbar{padding-block:4px}.app:has(.viewer:not(.hidden)) .footer{padding-block:4px}.viewer{padding-block:5px;gap:4px}.slide-heading .small-note{display:none}.slide{gap:4px}}
+@media print{html:has(.viewer:not(.hidden)),body:has(.viewer:not(.hidden)){height:auto;overflow:visible}.app:has(.viewer:not(.hidden)){height:auto;overflow:visible}.slide{overflow:visible}.cards{overflow:visible}.grade{overflow:visible}}
+
+/* 2026-11: txartel trinkoak, nota handiak eta eremu hutsek ez dute txartela luzatzen. */
+.slide{justify-content:center;gap:clamp(8px,1.5vh,16px)}
+.slide-heading{flex:0 0 auto}
+.cards{--card-gap:clamp(8px,1.25vh,14px);gap:var(--card-gap);flex:1 1 auto;align-content:center;grid-template-rows:repeat(var(--grid-rows,1),minmax(0,min(158px,calc((100% - (var(--grid-rows,1) - 1)*var(--card-gap))/var(--grid-rows,1)))))}
+.grade{justify-content:space-between;padding:clamp(12px,1.8vh,20px) clamp(12px,1.5vw,20px);gap:8px;box-shadow:0 8px 24px #00000016}
+.grade-label{font-size:clamp(.77rem,1.65vh,.99rem);font-weight:780;line-height:1.28;max-height:3.9em}
+.grade-value{font-size:clamp(2.25rem,5vh,3.5rem);font-weight:900;letter-spacing:-.045em;line-height:1.04}
+.highlight{flex:0 0 auto;min-height:74px;max-height:106px;padding:clamp(12px,1.9vh,20px) clamp(18px,2vw,28px);box-shadow:0 10px 30px #0000001f}
+.highlight .h-value{font-size:clamp(2.4rem,5.9vh,4.3rem);line-height:1}
+.slide-heading .student-name{font-size:clamp(2.15rem,5.2vh,4rem)}
+.slide.dense .grade{padding:clamp(10px,1.4vh,15px)}
+.slide.dense .grade-label{font-size:clamp(.72rem,1.45vh,.88rem);line-height:1.2;max-height:3.6em}
+.slide.dense .grade-value{font-size:clamp(1.95rem,4.3vh,3rem)}
+.slide.ultra-dense .grade{padding:clamp(7px,1.1vh,12px)}
+.slide.ultra-dense .grade-label{font-size:clamp(.65rem,1.25vh,.83rem);max-height:2.8em}
+.slide.ultra-dense .grade-value{font-size:clamp(1.65rem,3.5vh,2.5rem)}
+.slide.ultra-dense .highlight{min-height:54px;padding:7px 14px}
+.slide.ultra-dense .highlight .h-value{font-size:clamp(1.9rem,4.3vh,3rem)}
+@media(max-width:600px){.grade-value{font-size:clamp(1.8rem,4vh,2.5rem)}.slide.dense .grade-value{font-size:clamp(1.5rem,3.3vh,2.2rem)}.grade{padding:10px}.highlight{min-height:60px}}
+@media(max-height:640px){.cards{grid-template-rows:repeat(var(--grid-rows,1),minmax(0,min(122px,calc((100% - (var(--grid-rows,1) - 1)*var(--card-gap))/var(--grid-rows,1)))))}.slide-heading .student-name{font-size:clamp(1.65rem,4vh,2.6rem)}.highlight{min-height:54px}.grade-value{font-size:clamp(1.6rem,4vh,2.4rem)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="mark">IN</div><div><div class="eyebrow">Ikasleen notak</div><div class="brand-title">IkusNotak <span class="badge">· Bistaratzailea</span></div></div></div><div class="top-actions"><span class="pill hidden" id="fileTag"></span><button id="newFile" class="btn quiet hidden">↥ Beste fitxategi bat</button></div></header>
+<section class="landing" id="landing"><div class="eyebrow">Excel batetik, diapositibetara</div><h1>Nota guztiak.<br>Ikaslez ikasle.</h1><p>Igo Excel fitxategi bat eta ikusi ikasle bakoitzaren notak bere diapositiban. Ez dago kalkulurik, ezta notak betetzeko eskaerarik ere. Notak ezkutatu eta leheneratu ahal dituzu.</p><div class="drop" id="drop" role="button" tabindex="0" aria-label="Aukeratu Excel edo CSV fitxategia"><span class="upload-symbol">↥</span><strong>Arrastatu fitxategia hona</strong><span>edo</span><span class="btn accent">Aukeratu fitxategia</span><small>.xlsx · .csv · .tsv</small></div><input id="fileInput" type="file" accept=".xlsx,.csv,.tsv" class="hidden"><div id="error" class="error hidden" role="alert"></div><div class="details"><span>✓ Ikasleen izenak (zutabe batean edo bitan)</span><span>✓ Gainerakoak: edozein probaren notak</span><span>✓ Datuak zure ordenagailuan bakarrik</span></div><p class="micro" style="margin-top:26px">Lehenengo lerroa zutabeen izenburutzat hartzen da. Excel batek hainbat orri baditu, nahi duzuna aukeratu ahal izango duzu.</p></section>
+<section class="viewer hidden" id="viewer"><div class="controls"><div class="control-left"><label class="control-set" id="sheetLabel">Orria <select id="sheetSelect"></select></label><label class="control-set">Nabarmendu <select id="highlightSelect"></select></label></div><div class="control-right"><span class="count" id="counter"></span><button class="btn" id="restore" title="Hasierako notak eta probak berreskuratu">↺ Berrezarri</button><button class="btn" id="listTop">☷ Ikasleak</button><button class="btn" id="fullscreen">⛶ Pantaila osoa</button></div></div><div class="progress"><div class="bar" id="bar"></div></div><main class="slide" id="slide" aria-live="polite"></main></section>
+<footer class="footer hidden" id="footer"><span class="foot-hint">← → Diapositibak · G Ikasleen zerrenda · F Pantaila osoa</span><div class="foot-buttons"><button class="btn" id="previous">← Aurrekoa</button><button class="btn accent" id="next">Hurrengoa →</button></div></footer>
+</div>
+<div class="modal hidden" id="removeModal" role="dialog" aria-modal="true" aria-label="Nota edo proba ezabatu"><div class="modal-content remove-dialog"><div class="modal-head"><h2>Zer ezabatu nahi duzu?</h2><button class="btn" id="closeRemove">Itxi ×</button></div><p id="removeDescription"></p><div class="remove-actions"><button class="btn" id="removeSingle">Ikasle honen nota bakarrik</button><button class="btn danger" id="removeColumn">Proba ikasle guztiei</button><button class="btn quiet" id="cancelRemove">Utzi</button></div><p class="micro">Aldaketak bistaratzailean bakarrik egiten dira. Jatorrizko Excel fitxategia ez da aldatuko. «Berrezarri» botoiarekin datu guztiak berreskura ditzakezu.</p></div></div>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="Ikasleen zerrenda"><div class="modal-content"><div class="modal-head"><h2>Aukeratu ikaslea</h2><button class="btn" id="closeModal">Itxi ×</button></div><input class="search" id="search" placeholder="Bilatu ikaslea izenez…" aria-label="Bilatu ikaslea"><div class="student-grid" id="studentGrid"></div></div></div>
+<script>
+'use strict';
+// Zero dependencies: native ZIP/OOXML reader for standard .xlsx files.
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[ch]));
+let sheets=[], currentSheet=0,students=[],columns=[],highlight=-1,index=0,filename='',hiddenColumns=new Set(),hiddenCells=new Set(),removeTarget=null;
+const removedBySheet=new Map();
+const decoder=new TextDecoder('utf-8');
+function colIndex(ref){let n=0;for(const ch of ref.toUpperCase()){if(ch<'A'||ch>'Z')break;n=n*26+ch.charCodeAt(0)-64}return n-1}
+function xmlDocument(str){const doc=new DOMParser().parseFromString(str,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Excel fitxategiko XML datuak ezin izan dira irakurri.');return doc}
+function elements(parent,name){return Array.from(parent.getElementsByTagName('*')).filter(e=>e.localName===name)}
+function child(parent,name){return Array.from(parent.children).find(e=>e.localName===name)}
+function xmlText(doc){return elements(doc,'t').map(e=>e.textContent).join('')}
+function decodeXML(bytes){return new TextDecoder('utf-8').decode(bytes)}
+async function unzipXLSX(buffer){
+ const bytes=new Uint8Array(buffer),dv=new DataView(buffer),files=new Map();let eocd=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('Fitxategia ez da baliozko .xlsx bat (ZIP egitura ez da aurkitu).');
+ const entries=dv.getUint16(eocd+10,true);let p=dv.getUint32(eocd+16,true);
+ for(let j=0;j<entries;j++){
+  if(dv.getUint32(p,true)!==0x02014b50)throw new Error('Excel fitxategiko ZIP edukia hondatuta dago.');
+  const flags=dv.getUint16(p+8,true),method=dv.getUint16(p+10,true),size=dv.getUint32(p+20,true),fn=dv.getUint16(p+28,true),ex=dv.getUint16(p+30,true),comm=dv.getUint16(p+32,true),offset=dv.getUint32(p+42,true);
+  const name=decoder.decode(bytes.subarray(p+46,p+46+fn));p+=46+fn+ex+comm;
+  if(name.endsWith('/'))continue;
+  if(flags&1)throw new Error('Pasahitzaz babestutako Excel fitxategiak ez dira onartzen.');
+  if(dv.getUint32(offset,true)!==0x04034b50)throw new Error('ZIP fitxategia hondatuta dago.');
+  const start=offset+30+dv.getUint16(offset+26,true)+dv.getUint16(offset+28,true);
+  const data=bytes.subarray(start,start+size);
+  files.set(name,async()=>{
+   if(method===0)return data;
+   if(method!==8)throw new Error('Excel fitxategiak konpresio mota ezezaguna du.');
+   if(!('DecompressionStream' in window))throw new Error('Nabigatzaile honek ez du Excel deskonpresioa onartzen. Eguneratu Chrome edo Edge.');
+   const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   return new Uint8Array(await new Response(stream).arrayBuffer());
+  });
+ }
+ return files;
+}
+function parseStyles(doc){
+ const customs={};const numFmts=elements(doc,'numFmt');for(const e of numFmts)customs[Number(e.getAttribute('numFmtId'))]=e.getAttribute('formatCode')||'';
+ const cellXfs=elements(doc,'cellXfs')[0],xf=cellXfs?elements(cellXfs,'xf'):[];
+ return xf.map(e=>{const id=Number(e.getAttribute('numFmtId')||0);return customs[id]??({1:'0',2:'0.00',3:'#,##0',4:'#,##0.00',9:'0%',10:'0.00%',14:'date',15:'date',16:'date',17:'date',22:'date'}[id]??'')});
+}
+function renderNumeric(raw,style){
+ if(!style||style==='General'||style==='date')return raw;
+ const fmt=style.split(';')[0].replace(/"[^"]*"/g,'').replace(/\[[^\]]+\]/g,'');
+ if(/%/.test(fmt)){const m=fmt.match(/\.([0#]+)/);return (Number(raw)*100).toFixed(Math.min(2,m?m[1].length:0))+'%'}
+ const dec=fmt.match(/\.([0#]+)/);if(dec&&Number.isFinite(Number(raw))){let txt=Number(raw).toFixed(Math.min(dec[1].length,2));return txt}
+ return raw;
+}
+function sheetRows(doc,strings,styles){
+ const parsed=[];const rows=elements(doc,'sheetData').flatMap(e=>elements(e,'row'));
+ for(const row of rows){const cells=elements(row,'c');let max=-1;const obj=new Map();for(const c of cells){let address=c.getAttribute('r')||'';const letters=(address.match(/^[A-Z]+/i)||[])[0]||'';const ci=letters?colIndex(letters):obj.size;const t=c.getAttribute('t');const valueEl=child(c,'v');const inline=child(c,'is');let val='';if(t==='inlineStr'&&inline)val=xmlText(inline);else if(t==='s')val=strings[Number(valueEl?.textContent||0)]??'';else if(t==='b')val=valueEl?.textContent==='1'?'TRUE':'FALSE';else if(t==='e')val=valueEl?.textContent||'';else if(valueEl){val=valueEl.textContent??'';if(t!=='str'&&t!=='d'&&val!==''){val=renderNumeric(val,styles[Number(c.getAttribute('s')||0)])}}if(ci>=0&&ci<2000){obj.set(ci,val);max=Math.max(max,ci)}}
+ const arr=Array(Math.max(max+1,0)).fill('');for(const [ci,val] of obj)arr[ci]=val;parsed.push(arr)}return parsed;
+}
+async function parseExcel(arrayBuffer){
+ const files=await unzipXLSX(arrayBuffer);const read=async key=>files.has(key)?decodeXML(await files.get(key)()):null;
+ const workbookText=await read('xl/workbook.xml');if(!workbookText)throw new Error('Excel liburuaren informazioa ez da aurkitu.');const workbook=xmlDocument(workbookText);
+ const relText=await read('xl/_rels/workbook.xml.rels');const rels=new Map();if(relText){for(const r of elements(xmlDocument(relText),'Relationship'))rels.set(r.getAttribute('Id'),r.getAttribute('Target'))}
+ const shared=await read('xl/sharedStrings.xml');const strings=shared?elements(xmlDocument(shared),'si').map(xmlText):[];
+ const styleText=await read('xl/styles.xml');const styles=styleText?parseStyles(xmlDocument(styleText)):[];
+ const list=elements(workbook,'sheet');const result=[];
+ for(let i=0;i<list.length;i++){
+  const sheet=list[i];const rid=sheet.getAttribute('r:id')||sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let target=rels.get(rid)||`worksheets/sheet${i+1}.xml`;
+  target=target.replace(/^\//,'').replace(/^\.\//,'');let path=target.startsWith('xl/')?target:'xl/'+target;
+  path=path.replace(/\/\.\//g,'/');const sheetText=await read(path);
+  if(!sheetText)continue;
+  result.push({name:sheet.getAttribute('name')||`Orria ${i+1}`,rows:sheetRows(xmlDocument(sheetText),strings,styles)});
+ }
+ if(!result.length)throw new Error('Ez da irakur daitekeen orririk aurkitu Excel fitxategian.');return result;
+}
+function parseDelimited(content,ext){
+ content=content.replace(/^\uFEFF/,'');const firstLine=content.split(/\r?\n/).find(x=>x.trim())||'';
+ const count=(s,sep)=>{let inside=false,n=0;for(let i=0;i<s.length;i++){if(s[i]==='"'){if(inside&&s[i+1]==='"')i++;else inside=!inside}else if(!inside&&s[i]===sep)n++}return n};
+ const delim=ext==='tsv'?'\t':[';','\t',','].sort((a,b)=>count(firstLine,b)-count(firstLine,a))[0];
+ const out=[];let row=[],cell='',quote=false;
+ for(let i=0;i<content.length;i++){
+  const ch=content[i];if(ch==='"'){if(quote&&content[i+1]==='"'){cell+='"';i++}else quote=!quote}
+  else if(!quote&&ch===delim){row.push(cell);cell=''}
+  else if(!quote&&(ch==='\n'||ch==='\r')){if(ch==='\r'&&content[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell=''}else cell+=ch;
+ }if(cell!==''||row.length){row.push(cell);out.push(row)}return [{name:'Datuak',rows:out}];
+}
+function isNameHeader(h){return /^(izena|nombre|name|first\s*name|firstname|nombres?|ikaslea|ikasle(?:aren)?\s*izena)$/i.test(h.trim())}
+function isSurnameHeader(h){return /^(abizena|abizenak|apellido|apellidos|surname|surnames|last\s*name|lastname|family\s*name)$/i.test(h.trim())}
+function formatGrade(raw){
+ const text=String(raw??'').trim();if(!text)return '';
+ // Round numeric values for display only. Other data (e.g. absent, dates) stays unchanged.
+ const normal=text.replace(/\s/g,'');
+ if(/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(normal)){
+   const n=Number(normal.replace(',','.'));
+   if(Number.isFinite(n))return String(Number(n.toFixed(2)));
+ }
+ return text;
+}
+function prepareSheet(si){
+ currentSheet=si;const sheet=sheets[si];const nonblank=sheet.rows.filter(row=>row.some(v=>String(v??'').trim()!==''));
+ if(nonblank.length<2)throw new Error('Orri honetan ez dago ikasleen datu nahikorik.');
+ const headers=nonblank[0];const width=Math.max(headers.length,...nonblank.slice(1).map(r=>r.length));
+ if(width<2)throw new Error('Gutxienez bi zutabe behar dira: ikaslea eta nota bat.');
+ const first=String(headers[0]??'').trim(),second=String(headers[1]??'').trim();
+ const splitNames=(isNameHeader(first)&&isSurnameHeader(second))||(isSurnameHeader(first)&&isNameHeader(second));
+ const nameCols=splitNames?2:1;
+ const used=[];for(let c=nameCols;c<width;c++){if(String(headers[c]??'').trim()!==''||nonblank.slice(1).some(r=>String(r[c]??'').trim()!==''))used.push(c)}
+ columns=used.map(c=>({col:c,name:String(headers[c]??'').trim()||`Proba ${c-nameCols+1}`}));
+ students=nonblank.slice(1).filter(row=>String(row[0]??'').trim()!==''||splitNames&&String(row[1]??'').trim()!=='').map(row=>({name:splitNames?[row[0],row[1]].map(x=>String(x??'').trim()).filter(Boolean).join(' '):String(row[0]).trim(),grades:used.map(c=>formatGrade(row[c]))}));
+ if(!students.length||!columns.length)throw new Error('Ez da ikaslerik edo noten zutaberik aurkitu.');
+ const saved=removedBySheet.get(si)||{cols:new Set(),cells:new Set()};hiddenColumns=saved.cols;hiddenCells=saved.cells;
+ const opts=[{id:-1,label:'Bat ere ez'},...columns.map((c,i)=>({id:i,label:c.name})).filter(o=>!hiddenColumns.has(o.id))];
+ const regex=/ebaluazio|evaluaci[oó]n|azken\s*nota|nota\s*final|final\s*(grade|mark)|overall|calificaci[oó]n\s*final/i;
+ const found=columns.map((c,i)=>regex.test(c.name)&&!hiddenColumns.has(i)?i:-1).filter(i=>i>=0);highlight=found.length?found[found.length-1]:-1;
+ $('highlightSelect').innerHTML=opts.map(o=>`<option value="${o.id}">${esc(o.label)}</option>`).join('');$('highlightSelect').value=highlight;
+ index=0;render();
+}
+function refreshHighlight(){
+ const opts=[{id:-1,label:'Bat ere ez'},...columns.map((c,i)=>({id:i,label:c.name})).filter(o=>!hiddenColumns.has(o.id))];
+ if(hiddenColumns.has(highlight))highlight=-1;
+ $('highlightSelect').innerHTML=opts.map(o=>`<option value="${o.id}">${esc(o.label)}</option>`).join('');$('highlightSelect').value=highlight;
+}
+function isRemoved(i){return hiddenCells.has(`${index}:${i}`)}
+function deleteButton(i){return `<button class="remove-x" type="button" data-remove="${i}" title="Ezabatzeko aukerak: ${esc(columns[i].name)}" aria-label="${esc(columns[i].name)} ezabatzeko aukerak">×</button>`}
+function setSlideLayout(cardCount,hasHighlight){
+ const slide=$('slide'),vw=$('viewer').clientWidth||window.innerWidth,vh=window.innerHeight;
+ // Hautatu zutabe kopurua erabilgarri dagoen zabaleraren eta nota kopuruaren arabera.
+ // Gutxi direnean, gehienez hiru zutabe; kopuru handietan, lau edo bost.
+ const maxCols=vw>=1120?5:vw>=820?4:vw>=580?3:2;
+ const ideal=cardCount<=2?cardCount:cardCount<=6?3:cardCount<=12?4:5;
+ const cols=Math.max(1,Math.min(cardCount||1,maxCols,ideal));
+ const rows=Math.max(1,Math.ceil(cardCount/cols));
+ slide.style.setProperty('--grid-cols',String(cols));
+ slide.style.setProperty('--grid-rows',String(rows));
+ slide.classList.toggle('dense',cardCount>=8||rows>=3||vh<730);
+ slide.classList.toggle('ultra-dense',cardCount>=15||rows>=5||vh<570);
+}
+function render(){
+ const s=students[index];if(!s)return;
+ $('counter').textContent=`${index+1} / ${students.length}`;$('bar').style.width=`${(index+1)/students.length*100}%`;
+ const visible=columns.map((c,i)=>({label:c.name,value:s.grades[i],i})).filter(x=>!hiddenColumns.has(x.i)&&!isRemoved(x.i));
+ const cards=visible.filter(x=>x.i!==highlight).map(x=>`<article class="grade ${x.value===''?'empty':''}">${deleteButton(x.i)}<div class="grade-label">${esc(x.label)}</div><div class="grade-value">${x.value===''?'—':esc(x.value)}</div></article>`).join('');
+ const current=visible.find(x=>x.i===highlight);
+ const h=current?`<div class="highlight ${current.value===''?'empty':''}">${deleteButton(current.i)}<div class="h-label">${esc(current.label)}</div><div class="h-value">${current.value===''?'—':esc(current.value)}</div></div>`:'';
+ setSlideLayout(visible.filter(x=>x.i!==highlight).length,!!current);
+ $('slide').innerHTML=`<div class="slide-heading"><div class="overline">${index+1}. ikaslea · ${students.length} guztira</div><h1 class="student-name">${esc(s.name)}</h1><div class="small-note">${visible.length} nota-eremu · ${esc(sheets[currentSheet].name)}</div></div><section class="cards" aria-label="Notak">${cards}</section>${h}`;
+ $('slide').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>openRemove(+b.dataset.remove));
+ $('previous').disabled=index===0;$('next').disabled=index===students.length-1;
+}
+function openRemove(i){removeTarget={col:i,student:index};$('removeDescription').textContent=`${students[index].name} · ${columns[i].name} · ${students[index].grades[i]||'Notarik gabe'}`;$('removeModal').classList.remove('hidden');$('removeSingle').focus()}
+function closeRemove(){$('removeModal').classList.add('hidden');removeTarget=null}
+function saveRemovals(){removedBySheet.set(currentSheet,{cols:hiddenColumns,cells:hiddenCells})}
+function applyRemoval(all){if(!removeTarget)return;const {col,student}=removeTarget;if(all){hiddenColumns.add(col);refreshHighlight()}else hiddenCells.add(`${student}:${col}`);saveRemovals();closeRemove();render()}
+function restoreAll(){if(!hiddenColumns.size&&!hiddenCells.size)return;hiddenColumns=new Set();hiddenCells=new Set();saveRemovals();refreshHighlight();render()}
+function go(i){index=Math.max(0,Math.min(students.length-1,i));render()}
+function modal(show){$('modal').classList.toggle('hidden',!show);if(show){$('search').value='';populateList();$('search').focus()}}
+function populateList(){const term=$('search').value.trim().toLocaleLowerCase();const filtered=students.map((s,i)=>({s,i})).filter(x=>x.s.name.toLocaleLowerCase().includes(term));$('studentGrid').innerHTML=filtered.length?filtered.map(({s,i})=>`<button data-i="${i}" class="${i===index?'current':''}">${esc(s.name)}<small>${i+1}. ikaslea</small></button>`).join(''):'<div class="empty-list">Ez da ikaslerik aurkitu.</div>';$('studentGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{go(+b.dataset.i);modal(false)})}
+function showError(message){$('error').textContent=message;$('error').classList.remove('hidden')}
+async function loadFile(file){if(!file)return;$('error').classList.add('hidden');$('drop').classList.add('busy');try{
+ const ext=(file.name.split('.').pop()||'').toLowerCase();if(!['xlsx','csv','tsv'].includes(ext))throw new Error('Erabili .xlsx, .csv edo .tsv fitxategi bat. .xls zaharra baduzu, gorde .xlsx formatuan.');
+ sheets=ext==='xlsx'?await parseExcel(await file.arrayBuffer()):parseDelimited(await file.text(),ext);filename=file.name;removedBySheet.clear();
+ $('sheetSelect').innerHTML=sheets.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('');$('sheetLabel').classList.toggle('hidden',sheets.length===1);
+ let ready=false;for(let i=0;i<sheets.length;i++){try{prepareSheet(i);ready=true;break}catch(e){if(i===sheets.length-1)throw e}}
+ if(!ready)throw new Error('Ez da daturik aurkitu.');$('sheetSelect').value=currentSheet;
+ $('landing').classList.add('hidden');$('viewer').classList.remove('hidden');$('footer').classList.remove('hidden');$('newFile').classList.remove('hidden');$('fileTag').textContent=filename;$('fileTag').classList.remove('hidden');
+ }catch(err){showError(err.message||'Fitxategia ezin izan da irakurri.');console.error(err)}finally{$('drop').classList.remove('busy');$('fileInput').value=''}}
+$('drop').onclick=()=>$('fileInput').click();$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fileInput').click()}};
+$('fileInput').onchange=e=>loadFile(e.target.files?.[0]);
+for(const ev of ['dragenter','dragover'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag')});
+for(const ev of ['dragleave','drop'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag')});
+$('drop').addEventListener('drop',e=>loadFile(e.dataTransfer?.files?.[0]));
+$('newFile').onclick=()=>{$('landing').classList.remove('hidden');$('viewer').classList.add('hidden');$('footer').classList.add('hidden');$('newFile').classList.add('hidden');$('fileTag').classList.add('hidden')};
+$('sheetSelect').onchange=e=>{try{prepareSheet(+e.target.value)}catch(err){alert(err.message)}};
+$('highlightSelect').onchange=e=>{highlight=+e.target.value;render()};
+$('restore').onclick=restoreAll;
+$('closeRemove').onclick=closeRemove;$('cancelRemove').onclick=closeRemove;$('removeSingle').onclick=()=>applyRemoval(false);$('removeColumn').onclick=()=>applyRemoval(true);
+$('previous').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('listTop').onclick=()=>modal(true);$('closeModal').onclick=()=>modal(false);$('search').oninput=populateList;
+window.addEventListener('resize',()=>{if(!$('viewer').classList.contains('hidden'))render()});
+$('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};
+document.addEventListener('keydown',e=>{if(!$('removeModal').classList.contains('hidden')){if(e.key==='Escape')closeRemove();return}if(!$('modal').classList.contains('hidden')){if(e.key==='Escape')modal(false);return}if(!$('viewer').classList.contains('hidden')&&!e.target.closest('input,select,button')){if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1)}else if(e.key.toLowerCase()==='g')modal(true);else if(e.key.toLowerCase()==='f')$('fullscreen').click()}});
+</script>
+</body>
+</html>

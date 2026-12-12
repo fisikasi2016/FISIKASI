@@ -6994,6 +6994,26 @@ if (subjectSelect && levelSelect && searchBtn) {
 
 const pwaCatalog = [
   {
+    id: "tutoretza-jarraipena",
+    title: "Tutoretza Jarraipena",
+    description: "Ikasleen jarraipena eta ikasleen jarraipenari buruzko informazioa lortzeko  aplikazioa.",
+    category: "Tutoretza",
+    level: "DBH / Batxilergoa",
+    url: "https://fisikasi2016.github.io/tutoretzaplana/",
+    icon: "📋",
+    image: "./assets/tutoretza-plana.png"
+  },
+  {
+      id: "ikusinotak",
+      title: "IkusiNotak",
+      description: "Notak dituen excel batetik abiatuta ikasle bakoitzari bere emaitzak bakarka eta modu bisualean erakusteko laguntzailea.",
+      category: "Bestelakoak",
+      level: "DBH / Batxilergoa",
+      url: "./ikusinotak.html",
+      icon: "📊",
+      image: "./assets/ikusinotak.png"
+    },
+  {
     id: "formuapp",
     title: "FormuApp",
     description: "Formulazioarekin praktikatzeko Web Aplikazioa.",
@@ -7103,40 +7123,33 @@ function renderPWACatalog() {
     summary.textContent = `${pwaCatalog.length} web aplikazio erabilgarri.`;
   }
 
-  if (!pwaCatalog.length) {
-    catalogContainer.innerHTML = `
-      <div class="empty-message">
-        Oraingoz ez dago web aplikazio erabilgarririk katalogo honetan.
-      </div>
-    `;
-    return;
-  }
+  const subjectsOrder = [
+    "Fisika eta Kimika",
+    "Euskara",
+    "Historia",
+    "Tutoretza",
+    "Bestelakoak"
+  ];
 
-  const subjectsOrder = ["Euskara", "Fisika eta Kimika", "Historia","Bestelakoak"];
+  const categoryOrder = category => {
+    const index = subjectsOrder.indexOf(category);
+    return index === -1 ? subjectsOrder.length : index;
+  };
 
-  subjectsOrder.forEach((subject) => {
-    const apps = pwaCatalog.filter((app) => app.category === subject);
+  const sortedApps = [...pwaCatalog].sort((a, b) =>
+    categoryOrder(a.category) - categoryOrder(b.category) ||
+    a.category.localeCompare(b.category, "eu") ||
+    a.title.localeCompare(b.title, "eu")
+  );
 
-    if (!apps.length) return;
+  const grid = document.createElement("div");
+  grid.className = "pwa-grid pwa-unified-grid";
 
-    const section = document.createElement("section");
-    section.className = "pwa-subject-section";
-
-    const title = document.createElement("h3");
-    title.className = "pwa-subject-title";
-    title.textContent = subject;
-
-    const grid = document.createElement("div");
-    grid.className = "pwa-grid";
-
-    apps.forEach((app) => {
-      grid.appendChild(createPWACard(app));
-    });
-
-    section.appendChild(title);
-    section.appendChild(grid);
-    catalogContainer.appendChild(section);
+  sortedApps.forEach(app => {
+    grid.appendChild(createPWACard(app));
   });
+
+  catalogContainer.appendChild(grid);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
