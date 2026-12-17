@@ -6158,6 +6158,20 @@ const videoData = {
           description: "",
           duration: "11:06",
           type: "ariketa"
+        },
+        {
+          title: "Selektibitatea (2025 ekaina) Hauspeatze oreka",
+          url: "https://youtu.be/hTdh9bT5ceQ",
+          description: "",
+          duration: "6:44",
+          type: "ariketa"
+        },
+        {
+          title: "Selektibitatea (2025 uztaila) Hauspeatze oreka",
+          url: "https://youtu.be/0Rtp4VwWg6Qg",
+          description: "",
+          duration: "11:20",
+          type: "ariketa"
         }
       ],
       "5. ERREDOX ERREAKZIOAK": [
